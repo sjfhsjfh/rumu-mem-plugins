@@ -1,0 +1,30 @@
+{
+  "rumu-memory": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "./hooks/rumu_mem_hook.py hook session-start",
+        "timeout": 10
+      }
+    ],
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "./hooks/rumu_mem_hook.py hook pre-invocation",
+        "timeout": 10
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": ".*rumu_read_card.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "./hooks/rumu_mem_hook.py hook post-tool-use",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

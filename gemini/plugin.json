@@ -1,0 +1,11 @@
+{
+  "name": "rumu-memory",
+  "displayName": "Rumu Memory",
+  "description": "Read-only integration with a running rumu memory server via rumu-mem: injects mounted deck pinned cards, catalogs, live card updates, and prompt recall, plus exposes rumu_* MCP inspection tools.",
+  "version": "0.1.0",
+  "suggestedPrompts": [
+    "List my rumu memory decks and show which project deck matches this workspace",
+    "Search rumu memory cards relevant to the current task",
+    "Show the revision history of a card in rumu memory"
+  ]
+}

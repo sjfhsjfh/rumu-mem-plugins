@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "rumu-memory": {
+      "command": "/usr/bin/env",
+      "args": ["${PLUGIN_ROOT}/hooks/rumu_mem_hook.py", "mcp"]
+    }
+  }
+}
