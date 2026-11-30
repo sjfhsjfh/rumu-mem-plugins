@@ -33,7 +33,7 @@ Example `config.toml`:
 ```toml
 # Optional: use a non-bundled rumu-mem binary (overrides gemini/bin/rumu-mem and PATH)
 # rumu_mem_bin = "~/bin/rumu-mem"
-# ws_url = "ws://127.0.0.1:3000/ws"
+# ws_url = "ws://127.0.0.1:7878/ws"
 # rumu_home = "~/.rumu"
 
 default_decks = ["user", "world"]

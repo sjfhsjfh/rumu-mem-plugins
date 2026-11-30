@@ -716,8 +716,12 @@ def _format_recall_summary(m: dict[str, Any], is_updated: bool) -> str:
     return line
 
 
-def _inject_step(text: str) -> dict[str, Any]:
-    return {"injectSteps": [{"systemMessage": {"systemMessage": text}}]}
+def _make_step(system_text: str) -> dict[str, Any]:
+    return {"systemMessage": {"systemMessage": system_text}}
+
+
+def _inject_steps(steps: list[dict[str, Any]]) -> dict[str, Any]:
+    return {"injectSteps": steps} if steps else {}
 
 
 def handle_session_start(
@@ -789,7 +793,7 @@ def _session_start_inner(
         text += "\n\n### Card catalogs\n\n" + "\n\n".join(catalog_blocks)
 
     store.save(conv_id, state)
-    return _inject_step(text.rstrip())
+    return _inject_steps([_make_step(text.rstrip())])
 
 
 def handle_pre_invocation(
@@ -987,26 +991,25 @@ def _pre_invocation_inner(
     if state_dirty:
         store.save(conv_id, state)
 
-    sections: list[str] = []
+    steps: list[dict[str, Any]] = []
     if pinned_update_blocks:
-        sections.append("\n\n".join(pinned_update_blocks))
+        steps.append(_make_step("\n\n".join(pinned_update_blocks)))
     if notice_blocks:
-        sections.append("\n".join(notice_blocks.values()))
+        steps.append(_make_step("\n".join(notice_blocks.values())))
     if recall_blocks:
         if config.recall.mode == "summary":
-            sections.append(
+            recall_text = (
                 "Potentially relevant `rumu` memory cards for your prompt (call `rumu_read_card` to read in full):\n"
                 + "\n".join(recall_blocks)
             )
         else:
-            sections.append(
+            recall_text = (
                 "Recalled `rumu` memory cards matching your prompt:\n\n"
                 + "\n\n".join(recall_blocks)
             )
+        steps.append(_make_step(recall_text))
 
-    if not sections:
-        return {}
-    return _inject_step("\n\n".join(sections))
+    return _inject_steps(steps)
 
 
 def handle_post_tool_use(
